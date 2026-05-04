@@ -5,6 +5,8 @@ import pyperclip
 import os
 import argparse
 
+"""This script lists documents in a folder and copies the selected file as base64 to the clipboard"""
+
 VALID_EXTENSIONS = [".pdf", ".docx", ".txt", ".xlsx", ".pptx"]
 
 def list_documents(folder_path):
