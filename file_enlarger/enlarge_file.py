@@ -3,6 +3,9 @@ import os
 import argparse
 from PyPDF2 import PdfReader, PdfWriter
 
+"""This script duplicates a PDF by repeating its pages until it reaches an exact number of pages specified by the user
+        Optionally strips metadata to anonymize the document"""
+
 def duplicate_pdf(
     input_path: str,
     output_path: str,
@@ -15,18 +18,18 @@ def duplicate_pdf(
     reader = PdfReader(input_path)
     src_pages = len(reader.pages)
     if src_pages == 0:
-        raise ValueError("El PDF de entrada no tiene p·ginas.")
+        raise ValueError("El PDF de entrada no tiene p√°ginas.")
 
     if target_pages <= 0:
-        raise ValueError("El n˙mero de p·ginas objetivo debe ser mayor que 0.")
+        raise ValueError("El n√∫mero de p√°ginas objetivo debe ser mayor que 0.")
 
-    # Asegurar que el objetivo sea m˙ltiplo del tamaÒo del documento
+    # Asegurar que el objetivo sea m√∫ltiplo del tama√±o del documento
     if target_pages % src_pages != 0:
         raise ValueError(
-            f"El n˙mero de p·ginas objetivo ({target_pages}) debe ser m˙ltiplo del n˙mero de p·ginas del PDF de entrada ({src_pages})."
+            f"El n√∫mero de p√°ginas objetivo ({target_pages}) debe ser m√∫ltiplo del n√∫mero de p√°ginas del PDF de entrada ({src_pages})."
         )
 
-    # Calcular cu·ntas veces hay que repetir el documento para igualar exactamente
+    # Calcular cu√°ntas veces hay que repetir el documento para igualar exactamente
     repeats = target_pages // src_pages
 
     writer = PdfWriter()
@@ -47,10 +50,10 @@ def duplicate_pdf(
     total_pages = src_pages * repeats
     return total_pages, repeats, src_pages
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Duplica un PDF repitiendo sus p·ginas hasta alcanzar un n˙mero exacto de p·ginas.")
+def main():
+    parser = argparse.ArgumentParser(description="Duplica un PDF repitiendo sus p√°ginas hasta alcanzar un n√∫mero exacto de p√°ginas.")
     parser.add_argument("file", help="Nombre del archivo PDF a ampliar (se busca en el directorio actual)")
-    parser.add_argument("pages", type=int, help="N˙mero total de p·ginas objetivo (debe ser m˙ltiplo del n˙mero de p·ginas del PDF)")
+    parser.add_argument("pages", type=int, help="N√∫mero total de p√°ginas objetivo (debe ser m√∫ltiplo del n√∫mero de p√°ginas del PDF)")
     parser.add_argument("--keep-metadata", action="store_true", help="Conservar metadatos del PDF (por defecto se eliminan)")
 
     args = parser.parse_args()
@@ -70,6 +73,9 @@ if __name__ == "__main__":
         target_pages=args.pages,
         strip_metadata=not args.keep_metadata,
     )
-    print(f"PDF original: {src} p·ginas")
+    print(f"PDF original: {src} p√°ginas")
     print(f"Repeticiones realizadas: {reps}")
-    print(f"PDF final: {total} p·ginas -> {output_path}")
+    print(f"PDF final: {total} p√°ginas -> {output_path}")
+
+if __name__ == "__main__":
+    main()

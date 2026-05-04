@@ -2,15 +2,16 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>277245dc-1687-4e26-baa3-061c1c6714bf</ProjectGuid>
-    <ProjectHome>.</ProjectHome>
-    <StartupFile>FileEnlarger.py</StartupFile>
+    <ProjectGuid>f1786e4e-2c2e-4bdb-8638-290c8d92b8d4</ProjectGuid>
+    <ProjectHome>
+    </ProjectHome>
+    <StartupFile>convert_file.py</StartupFile>
     <SearchPath>
     </SearchPath>
     <WorkingDirectory>.</WorkingDirectory>
     <OutputPath>.</OutputPath>
-    <Name>FileEnlarger</Name>
-    <RootNamespace>FileEnlarger</RootNamespace>
+    <Name>file_converter</Name>
+    <RootNamespace>FileConverter</RootNamespace>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <DebugSymbols>true</DebugSymbols>
@@ -21,7 +22,7 @@
     <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="FileEnlarger.py" />
+    <Compile Include="convert_file.py" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
   <!-- Uncomment the CoreCompile target to enable the Build command in

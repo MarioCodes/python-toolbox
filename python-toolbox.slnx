@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="file_converter/file_converter.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="f1786e4e-2c2e-4bdb-8638-290c8d92b8d4">
+    <Build Project="false" />
+  </Project>
+  <Project Path="file_enlarger/file_enlarger.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="5709b856-3c56-4b40-848f-3a342786aa8d">
+    <Build Project="false" />
+  </Project>
+</Solution>
