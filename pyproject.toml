@@ -1,0 +1,23 @@
+[tool.poetry]
+name = "python-toolbox"
+version = "0.1.0"
+description = "personal python toolbox for common operations"
+authors = ["Mario Codes <mariocodes@outlook.es>"]
+readme = "README.md"
+packages = [
+	{ include = "file_converter" },
+	{ include = "file_enlarger" },
+]
+
+[tool.poetry.dependencies]
+python = "^3.14"
+pyperclip = "^1.11.0"
+pypdf2 = "^3.0.1"
+
+[tool.poetry.scripts]
+file-converter = "file_converter.convert_file:main"
+file-enlarger = "file_enlarger.enlarge_file:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
